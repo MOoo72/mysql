@@ -1,0 +1,33 @@
+CREATE DATABASE IF NOT EXISTS retail_store;
+USE retail_store;
+
+CREATE TABLE IF NOT EXISTS Suppliers (
+  SupplierID INT PRIMARY KEY AUTO_INCREMENT,
+  SupplierName VARCHAR(255) NOT NULL,
+  ContactNumber VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS Products (
+  ProductID INT PRIMARY KEY AUTO_INCREMENT,
+  ProductName VARCHAR(255),
+  Price DECIMAL(10, 2) NOT NULL,
+  StockQuantity INT NOT NULL,
+  SupplierID INT,
+  CONSTRAINT FK_Products_Suppliers
+    FOREIGN KEY (SupplierID)
+    REFERENCES Suppliers(SupplierID)
+    ON UPDATE CASCADE
+    ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS Sales (
+  SaleID INT PRIMARY KEY AUTO_INCREMENT,
+  ProductID INT NOT NULL,
+  QuantitySold INT NOT NULL,
+  SaleDate DATE NOT NULL,
+  CONSTRAINT FK_Sales_Products
+    FOREIGN KEY (ProductID)
+    REFERENCES Products(ProductID)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+);
